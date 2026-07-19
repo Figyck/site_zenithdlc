@@ -3,6 +3,8 @@ import { auth } from "@/lib/auth"
 import { prisma } from "@/lib/prisma"
 import { UserHeaderActions } from "@/components/user-header-actions"
 
+export const dynamic = "force-dynamic"
+
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
   const session = await auth()
   const userRole = session?.user?.role
